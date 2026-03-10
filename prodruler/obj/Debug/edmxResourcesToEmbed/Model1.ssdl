@@ -1,0 +1,788 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Хранилище prodruler_bdModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Access">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="30" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AccessTable">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RoleID" Type="int" Nullable="false" />
+    <Property Name="AccessID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ClassTolerance">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Class" Type="nvarchar" MaxLength="3" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Client">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Phone" Type="bigint" Nullable="false" />
+    <Property Name="Email" Type="nvarchar" MaxLength="50" />
+    <Property Name="Address" Type="nvarchar" MaxLength="50" />
+    <Property Name="DirectorFIO" Type="nvarchar" MaxLength="150" />
+    <Property Name="INN" Type="bigint" />
+    <Property Name="PathFile" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ClientChangeInfo">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClientID" Type="int" Nullable="false" />
+    <Property Name="ManagerID" Type="int" Nullable="false" />
+    <Property Name="DateChange" Type="datetime" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Employee">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="FName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="LName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="PName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="DateBirth" Type="date" Nullable="false" />
+    <Property Name="Image" Type="nvarchar" MaxLength="50" />
+    <Property Name="IsFired" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Logs">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Login" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Role" Type="nvarchar" MaxLength="15" Nullable="false" />
+    <Property Name="FName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="LName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="DateLog" Type="datetime" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Material">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Title" Type="nvarchar" MaxLength="20" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Plate">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PlateToleranceID" Type="int" Nullable="false" />
+    <Property Name="Created" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PlateProduction">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" Nullable="false" />
+    <Property Name="PlateID" Type="int" Nullable="false" />
+    <Property Name="StageID" Type="int" Nullable="false" />
+    <Property Name="DateStart" Type="datetime" Nullable="false" />
+    <Property Name="DateEnd" Type="datetime" />
+    <Property Name="ScraperID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PlateTolerance">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PlateTypeID" Type="int" Nullable="false" />
+    <Property Name="ClassID" Type="int" Nullable="false" />
+    <Property Name="Plane" Type="float" Nullable="false" />
+    <Property Name="Cost" Type="decimal" Precision="15" Scale="2" Nullable="false" />
+    <Property Name="IsDelete" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PlateType">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PlateVariantID" Type="int" Nullable="false" />
+    <Property Name="Width" Type="int" Nullable="false" />
+    <Property Name="Length" Type="int" Nullable="false" />
+    <Property Name="Height" Type="int" Nullable="false" />
+    <Property Name="Weight" Type="float" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PlateTypeProdStage">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="VariantID" Type="int" Nullable="false" />
+    <Property Name="StageID" Type="int" Nullable="false" />
+    <Property Name="QueueNumber" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PlateVariant">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MateialID" Type="int" Nullable="false" />
+    <Property Name="Title" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Image" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="ProductionStage">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Action" Type="nvarchar" MaxLength="30" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Request">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClientID" Type="int" Nullable="false" />
+    <Property Name="DateCreate" Type="date" Nullable="false" />
+    <Property Name="ManagerID" Type="int" Nullable="false" />
+    <Property Name="IsFinish" Type="bit" Nullable="false" />
+    <Property Name="NDS" Type="float" />
+  </EntityType>
+  <EntityType Name="RequestPlate">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RequestID" Type="int" Nullable="false" />
+    <Property Name="PlateID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="RequestRuler">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RequestID" Type="int" Nullable="false" />
+    <Property Name="RulerID" Type="int" Nullable="false" />
+    <Property Name="Cost" Type="decimal" Precision="15" Scale="2" />
+  </EntityType>
+  <EntityType Name="Role">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="30" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Ruler">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RulerToleranceID" Type="int" Nullable="false" />
+    <Property Name="Created" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="RulerProduction">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RulerID" Type="int" Nullable="false" />
+    <Property Name="StageID" Type="int" Nullable="false" />
+    <Property Name="DateStart" Type="datetime" Nullable="false" />
+    <Property Name="DateEnd" Type="datetime" />
+    <Property Name="ScraperID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="RulerTolerance">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TypeID" Type="int" Nullable="false" />
+    <Property Name="ClassID" Type="int" Nullable="false" />
+    <Property Name="Plane" Type="int" />
+    <Property Name="Parallel" Type="int" />
+    <Property Name="Perpendicular" Type="int" />
+    <Property Name="Cost" Type="decimal" Precision="15" Scale="2" Nullable="false" />
+    <Property Name="IsDelete" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="RulerType">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="VariantID" Type="int" Nullable="false" />
+    <Property Name="Length" Type="int" Nullable="false" />
+    <Property Name="Width" Type="int" Nullable="false" />
+    <Property Name="Height" Type="int" />
+    <Property Name="Weight" Type="float" Nullable="false" />
+  </EntityType>
+  <EntityType Name="RulerTypeProdStage">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="VariantID" Type="int" Nullable="false" />
+    <Property Name="StageID" Type="int" Nullable="false" />
+    <Property Name="QueueNumber" Type="int" />
+  </EntityType>
+  <EntityType Name="RulerVariant">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MaterialID" Type="int" Nullable="false" />
+    <Property Name="Title" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Image" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <EntityType Name="User">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Login" Type="nvarchar" MaxLength="30" Nullable="false" />
+    <Property Name="Password" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Blocked" Type="bit" Nullable="false" />
+    <Property Name="RoleID" Type="int" Nullable="false" />
+    <Property Name="EmployeeID" Type="int" Nullable="false" />
+  </EntityType>
+  <Association Name="FK_AccessTable_Access">
+    <End Role="Access" Type="Self.Access" Multiplicity="1" />
+    <End Role="AccessTable" Type="Self.AccessTable" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Access">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="AccessTable">
+        <PropertyRef Name="AccessID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AccessTable_Roles">
+    <End Role="Role" Type="Self.Role" Multiplicity="1" />
+    <End Role="AccessTable" Type="Self.AccessTable" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Role">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="AccessTable">
+        <PropertyRef Name="RoleID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ClientChangeInfo_Client">
+    <End Role="Client" Type="Self.Client" Multiplicity="1" />
+    <End Role="ClientChangeInfo" Type="Self.ClientChangeInfo" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Client">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="ClientChangeInfo">
+        <PropertyRef Name="ClientID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Plate_PlateTolerance">
+    <End Role="PlateTolerance" Type="Self.PlateTolerance" Multiplicity="1" />
+    <End Role="Plate" Type="Self.Plate" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PlateTolerance">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Plate">
+        <PropertyRef Name="PlateToleranceID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PlateProduction_Employee">
+    <End Role="Employee" Type="Self.Employee" Multiplicity="1" />
+    <End Role="PlateProduction" Type="Self.PlateProduction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employee">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PlateProduction">
+        <PropertyRef Name="ScraperID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PlateProduction_Plate">
+    <End Role="Plate" Type="Self.Plate" Multiplicity="1" />
+    <End Role="PlateProduction" Type="Self.PlateProduction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Plate">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PlateProduction">
+        <PropertyRef Name="PlateID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PlateProduction_PlateTypeProdStage">
+    <End Role="PlateTypeProdStage" Type="Self.PlateTypeProdStage" Multiplicity="1" />
+    <End Role="PlateProduction" Type="Self.PlateProduction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PlateTypeProdStage">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PlateProduction">
+        <PropertyRef Name="StageID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PlateTolerance_ClassTolerance">
+    <End Role="ClassTolerance" Type="Self.ClassTolerance" Multiplicity="1" />
+    <End Role="PlateTolerance" Type="Self.PlateTolerance" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ClassTolerance">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PlateTolerance">
+        <PropertyRef Name="ClassID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PlateTolerance_PlateType">
+    <End Role="PlateType" Type="Self.PlateType" Multiplicity="1" />
+    <End Role="PlateTolerance" Type="Self.PlateTolerance" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PlateType">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PlateTolerance">
+        <PropertyRef Name="PlateTypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PlateType_PlateVariant">
+    <End Role="PlateVariant" Type="Self.PlateVariant" Multiplicity="1" />
+    <End Role="PlateType" Type="Self.PlateType" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PlateVariant">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PlateType">
+        <PropertyRef Name="PlateVariantID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PlateTypeProdStage_PlateVariant">
+    <End Role="PlateVariant" Type="Self.PlateVariant" Multiplicity="1" />
+    <End Role="PlateTypeProdStage" Type="Self.PlateTypeProdStage" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PlateVariant">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PlateTypeProdStage">
+        <PropertyRef Name="VariantID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PlateTypeProdStage_ProductionStage">
+    <End Role="ProductionStage" Type="Self.ProductionStage" Multiplicity="1" />
+    <End Role="PlateTypeProdStage" Type="Self.PlateTypeProdStage" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ProductionStage">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PlateTypeProdStage">
+        <PropertyRef Name="StageID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PlateVariant_Material">
+    <End Role="Material" Type="Self.Material" Multiplicity="1" />
+    <End Role="PlateVariant" Type="Self.PlateVariant" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Material">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="PlateVariant">
+        <PropertyRef Name="MateialID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Request_Client">
+    <End Role="Client" Type="Self.Client" Multiplicity="1" />
+    <End Role="Request" Type="Self.Request" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Client">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Request">
+        <PropertyRef Name="ClientID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Request_Employee">
+    <End Role="Employee" Type="Self.Employee" Multiplicity="1" />
+    <End Role="Request" Type="Self.Request" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employee">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Request">
+        <PropertyRef Name="ManagerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RequestPlate_Plate">
+    <End Role="Plate" Type="Self.Plate" Multiplicity="1" />
+    <End Role="RequestPlate" Type="Self.RequestPlate" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Plate">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="RequestPlate">
+        <PropertyRef Name="PlateID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RequestPlate_Request">
+    <End Role="Request" Type="Self.Request" Multiplicity="1" />
+    <End Role="RequestPlate" Type="Self.RequestPlate" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Request">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="RequestPlate">
+        <PropertyRef Name="RequestID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RequestRuler_Request">
+    <End Role="Request" Type="Self.Request" Multiplicity="1" />
+    <End Role="RequestRuler" Type="Self.RequestRuler" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Request">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="RequestRuler">
+        <PropertyRef Name="RequestID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RequestRuler_Ruler">
+    <End Role="Ruler" Type="Self.Ruler" Multiplicity="1" />
+    <End Role="RequestRuler" Type="Self.RequestRuler" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Ruler">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="RequestRuler">
+        <PropertyRef Name="RulerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Ruler_RulerTolerance">
+    <End Role="RulerTolerance" Type="Self.RulerTolerance" Multiplicity="1" />
+    <End Role="Ruler" Type="Self.Ruler" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="RulerTolerance">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="Ruler">
+        <PropertyRef Name="RulerToleranceID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RulerProduction_Employee">
+    <End Role="Employee" Type="Self.Employee" Multiplicity="1" />
+    <End Role="RulerProduction" Type="Self.RulerProduction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employee">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="RulerProduction">
+        <PropertyRef Name="ScraperID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RulerProduction_ProductionStage">
+    <End Role="ProductionStage" Type="Self.ProductionStage" Multiplicity="1" />
+    <End Role="RulerProduction" Type="Self.RulerProduction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ProductionStage">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="RulerProduction">
+        <PropertyRef Name="StageID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RulerProduction_Ruler">
+    <End Role="Ruler" Type="Self.Ruler" Multiplicity="1" />
+    <End Role="RulerProduction" Type="Self.RulerProduction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Ruler">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="RulerProduction">
+        <PropertyRef Name="RulerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RulerTolerance_ClassTolerance">
+    <End Role="ClassTolerance" Type="Self.ClassTolerance" Multiplicity="1" />
+    <End Role="RulerTolerance" Type="Self.RulerTolerance" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ClassTolerance">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="RulerTolerance">
+        <PropertyRef Name="ClassID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RulerTolerance_RulerType">
+    <End Role="RulerType" Type="Self.RulerType" Multiplicity="1" />
+    <End Role="RulerTolerance" Type="Self.RulerTolerance" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="RulerType">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="RulerTolerance">
+        <PropertyRef Name="TypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RulerType_RulerVariant">
+    <End Role="RulerVariant" Type="Self.RulerVariant" Multiplicity="1" />
+    <End Role="RulerType" Type="Self.RulerType" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="RulerVariant">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="RulerType">
+        <PropertyRef Name="VariantID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RulerTypeProdStage_ProductionStage">
+    <End Role="ProductionStage" Type="Self.ProductionStage" Multiplicity="1" />
+    <End Role="RulerTypeProdStage" Type="Self.RulerTypeProdStage" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ProductionStage">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="RulerTypeProdStage">
+        <PropertyRef Name="StageID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RulerTypeProdStage_RulerVariant">
+    <End Role="RulerVariant" Type="Self.RulerVariant" Multiplicity="1" />
+    <End Role="RulerTypeProdStage" Type="Self.RulerTypeProdStage" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="RulerVariant">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="RulerTypeProdStage">
+        <PropertyRef Name="VariantID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RulerVariant_Material">
+    <End Role="Material" Type="Self.Material" Multiplicity="1" />
+    <End Role="RulerVariant" Type="Self.RulerVariant" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Material">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="RulerVariant">
+        <PropertyRef Name="MaterialID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_User_Employee">
+    <End Role="Employee" Type="Self.Employee" Multiplicity="1" />
+    <End Role="User" Type="Self.User" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employee">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="User">
+        <PropertyRef Name="EmployeeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Users_Roles">
+    <End Role="Role" Type="Self.Role" Multiplicity="1" />
+    <End Role="User" Type="Self.User" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Role">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="User">
+        <PropertyRef Name="RoleID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Хранилище prodruler_bdModelContainer">
+    <EntitySet Name="Access" EntityType="Self.Access" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AccessTable" EntityType="Self.AccessTable" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ClassTolerance" EntityType="Self.ClassTolerance" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Client" EntityType="Self.Client" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ClientChangeInfo" EntityType="Self.ClientChangeInfo" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Employee" EntityType="Self.Employee" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Logs" EntityType="Self.Logs" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Material" EntityType="Self.Material" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Plate" EntityType="Self.Plate" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PlateProduction" EntityType="Self.PlateProduction" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PlateTolerance" EntityType="Self.PlateTolerance" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PlateType" EntityType="Self.PlateType" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PlateTypeProdStage" EntityType="Self.PlateTypeProdStage" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PlateVariant" EntityType="Self.PlateVariant" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ProductionStage" EntityType="Self.ProductionStage" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Request" EntityType="Self.Request" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="RequestPlate" EntityType="Self.RequestPlate" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="RequestRuler" EntityType="Self.RequestRuler" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Role" EntityType="Self.Role" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Ruler" EntityType="Self.Ruler" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="RulerProduction" EntityType="Self.RulerProduction" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="RulerTolerance" EntityType="Self.RulerTolerance" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="RulerType" EntityType="Self.RulerType" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="RulerTypeProdStage" EntityType="Self.RulerTypeProdStage" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="RulerVariant" EntityType="Self.RulerVariant" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="User" EntityType="Self.User" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_AccessTable_Access" Association="Self.FK_AccessTable_Access">
+      <End Role="Access" EntitySet="Access" />
+      <End Role="AccessTable" EntitySet="AccessTable" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AccessTable_Roles" Association="Self.FK_AccessTable_Roles">
+      <End Role="Role" EntitySet="Role" />
+      <End Role="AccessTable" EntitySet="AccessTable" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ClientChangeInfo_Client" Association="Self.FK_ClientChangeInfo_Client">
+      <End Role="Client" EntitySet="Client" />
+      <End Role="ClientChangeInfo" EntitySet="ClientChangeInfo" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Plate_PlateTolerance" Association="Self.FK_Plate_PlateTolerance">
+      <End Role="PlateTolerance" EntitySet="PlateTolerance" />
+      <End Role="Plate" EntitySet="Plate" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PlateProduction_Employee" Association="Self.FK_PlateProduction_Employee">
+      <End Role="Employee" EntitySet="Employee" />
+      <End Role="PlateProduction" EntitySet="PlateProduction" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PlateProduction_Plate" Association="Self.FK_PlateProduction_Plate">
+      <End Role="Plate" EntitySet="Plate" />
+      <End Role="PlateProduction" EntitySet="PlateProduction" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PlateProduction_PlateTypeProdStage" Association="Self.FK_PlateProduction_PlateTypeProdStage">
+      <End Role="PlateTypeProdStage" EntitySet="PlateTypeProdStage" />
+      <End Role="PlateProduction" EntitySet="PlateProduction" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PlateTolerance_ClassTolerance" Association="Self.FK_PlateTolerance_ClassTolerance">
+      <End Role="ClassTolerance" EntitySet="ClassTolerance" />
+      <End Role="PlateTolerance" EntitySet="PlateTolerance" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PlateTolerance_PlateType" Association="Self.FK_PlateTolerance_PlateType">
+      <End Role="PlateType" EntitySet="PlateType" />
+      <End Role="PlateTolerance" EntitySet="PlateTolerance" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PlateType_PlateVariant" Association="Self.FK_PlateType_PlateVariant">
+      <End Role="PlateVariant" EntitySet="PlateVariant" />
+      <End Role="PlateType" EntitySet="PlateType" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PlateTypeProdStage_PlateVariant" Association="Self.FK_PlateTypeProdStage_PlateVariant">
+      <End Role="PlateVariant" EntitySet="PlateVariant" />
+      <End Role="PlateTypeProdStage" EntitySet="PlateTypeProdStage" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PlateTypeProdStage_ProductionStage" Association="Self.FK_PlateTypeProdStage_ProductionStage">
+      <End Role="ProductionStage" EntitySet="ProductionStage" />
+      <End Role="PlateTypeProdStage" EntitySet="PlateTypeProdStage" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PlateVariant_Material" Association="Self.FK_PlateVariant_Material">
+      <End Role="Material" EntitySet="Material" />
+      <End Role="PlateVariant" EntitySet="PlateVariant" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Request_Client" Association="Self.FK_Request_Client">
+      <End Role="Client" EntitySet="Client" />
+      <End Role="Request" EntitySet="Request" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Request_Employee" Association="Self.FK_Request_Employee">
+      <End Role="Employee" EntitySet="Employee" />
+      <End Role="Request" EntitySet="Request" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RequestPlate_Plate" Association="Self.FK_RequestPlate_Plate">
+      <End Role="Plate" EntitySet="Plate" />
+      <End Role="RequestPlate" EntitySet="RequestPlate" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RequestPlate_Request" Association="Self.FK_RequestPlate_Request">
+      <End Role="Request" EntitySet="Request" />
+      <End Role="RequestPlate" EntitySet="RequestPlate" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RequestRuler_Request" Association="Self.FK_RequestRuler_Request">
+      <End Role="Request" EntitySet="Request" />
+      <End Role="RequestRuler" EntitySet="RequestRuler" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RequestRuler_Ruler" Association="Self.FK_RequestRuler_Ruler">
+      <End Role="Ruler" EntitySet="Ruler" />
+      <End Role="RequestRuler" EntitySet="RequestRuler" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Ruler_RulerTolerance" Association="Self.FK_Ruler_RulerTolerance">
+      <End Role="RulerTolerance" EntitySet="RulerTolerance" />
+      <End Role="Ruler" EntitySet="Ruler" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RulerProduction_Employee" Association="Self.FK_RulerProduction_Employee">
+      <End Role="Employee" EntitySet="Employee" />
+      <End Role="RulerProduction" EntitySet="RulerProduction" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RulerProduction_ProductionStage" Association="Self.FK_RulerProduction_ProductionStage">
+      <End Role="ProductionStage" EntitySet="ProductionStage" />
+      <End Role="RulerProduction" EntitySet="RulerProduction" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RulerProduction_Ruler" Association="Self.FK_RulerProduction_Ruler">
+      <End Role="Ruler" EntitySet="Ruler" />
+      <End Role="RulerProduction" EntitySet="RulerProduction" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RulerTolerance_ClassTolerance" Association="Self.FK_RulerTolerance_ClassTolerance">
+      <End Role="ClassTolerance" EntitySet="ClassTolerance" />
+      <End Role="RulerTolerance" EntitySet="RulerTolerance" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RulerTolerance_RulerType" Association="Self.FK_RulerTolerance_RulerType">
+      <End Role="RulerType" EntitySet="RulerType" />
+      <End Role="RulerTolerance" EntitySet="RulerTolerance" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RulerType_RulerVariant" Association="Self.FK_RulerType_RulerVariant">
+      <End Role="RulerVariant" EntitySet="RulerVariant" />
+      <End Role="RulerType" EntitySet="RulerType" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RulerTypeProdStage_ProductionStage" Association="Self.FK_RulerTypeProdStage_ProductionStage">
+      <End Role="ProductionStage" EntitySet="ProductionStage" />
+      <End Role="RulerTypeProdStage" EntitySet="RulerTypeProdStage" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RulerTypeProdStage_RulerVariant" Association="Self.FK_RulerTypeProdStage_RulerVariant">
+      <End Role="RulerVariant" EntitySet="RulerVariant" />
+      <End Role="RulerTypeProdStage" EntitySet="RulerTypeProdStage" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RulerVariant_Material" Association="Self.FK_RulerVariant_Material">
+      <End Role="Material" EntitySet="Material" />
+      <End Role="RulerVariant" EntitySet="RulerVariant" />
+    </AssociationSet>
+    <AssociationSet Name="FK_User_Employee" Association="Self.FK_User_Employee">
+      <End Role="Employee" EntitySet="Employee" />
+      <End Role="User" EntitySet="User" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Users_Roles" Association="Self.FK_Users_Roles">
+      <End Role="Role" EntitySet="Role" />
+      <End Role="User" EntitySet="User" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
