@@ -1,0 +1,59 @@
+﻿<Window x:Class="prodruler.windows.catalog.ruler.WindowRulerToleranceAdd"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:prodruler.windows.catalog.ruler"
+        xmlns:rules="clr-namespace:prodruler.src.rules"
+        mc:Ignorable="d"
+        KeyDown="Window_KeyDown"
+            Title="ИНКОН: " Height="170" Width="600" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style TargetType="TextBox" BasedOn="{StaticResource InputBox}">
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="1"/>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="1*"/>
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="150"/>
+            </Grid.ColumnDefinitions>
+            <Button Style="{StaticResource ButtonSearchPanel}" Content="Назад" x:Name="BT_Close" Click="BT_Close_Click"/>
+            <Button Style="{StaticResource ButtonStyle}" Background="{StaticResource ColorAccept}" x:Name="BT_Save" Click="BT_Save_Click" Grid.Column="2" Content="Сохранить"/>
+        </Grid>
+        <Grid x:Name="GR_Main" Grid.Row="1" Margin="5 0 5 0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height=".5*"/>
+                <RowDefinition Height="1*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width=".8*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1.8*"/>
+                <ColumnDefinition Width="1.8*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Класс" Style="{StaticResource StandardText}" HorizontalAlignment="Center"/>
+            <TextBlock Grid.Row="0" Grid.Column="1" Text="Плоскость" Style="{StaticResource StandardText}"  HorizontalAlignment="Center"/>
+            <TextBlock Grid.Row="0" Grid.Column="2" Text="Паралелльность" Style="{StaticResource StandardText}"  HorizontalAlignment="Center"/>
+            <TextBlock Grid.Row="0" Grid.Column="3" Text="Перпендикулярность" Style="{StaticResource StandardText}"  HorizontalAlignment="Center"/>
+            <TextBlock Grid.Row="0" Grid.Column="4" Text="Цена" Style="{StaticResource StandardText}"  HorizontalAlignment="Center"/>
+
+            <ComboBox DisplayMemberPath="Class" Style="{StaticResource StandardComboBox}" Padding="3" Margin="2 0 2 0" x:Name="CB_Class" Grid.Row="1" Grid.Column="0"/>
+            <TextBox x:Name="TB_Plan" Grid.Row="1" Grid.Column="1"/>
+            <TextBox x:Name="TB_Para" Grid.Row="1" Grid.Column="2"/>
+            <TextBox x:Name="TB_Perp" Grid.Row="1" Grid.Column="3"/>
+            <TextBox x:Name="TB_Cost" Grid.Row="1" Grid.Column="4"/>
+        </Grid>
+
+    </Grid>
+</Window>

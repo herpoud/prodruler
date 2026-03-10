@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="6763d23dc374432a98d9ce34f2598d43" Name="Diagram1" ZoomLevel="63">
+        <EntityTypeShape EntityType="prodruler_bdModel.Access" Width="1.5" PointX="14.5" PointY="13.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="prodruler_bdModel.AccessTable" Width="1.5" PointX="14.625" PointY="15.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="prodruler_bdModel.Client" Width="1.5" PointX="8.375" PointY="17.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="prodruler_bdModel.ClientChangeInfo" Width="1.5" PointX="8.375" PointY="21.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="prodruler_bdModel.Employee" Width="1.5" PointX="12.375" PointY="14" IsExpanded="true" />
+        <EntityTypeShape EntityType="prodruler_bdModel.Logs" Width="1.5" PointX="11.625" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="prodruler_bdModel.Material" Width="1.5" PointX="9.875" PointY="0.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="prodruler_bdModel.ProductionStage" Width="1.5" PointX="6.75" PointY="0.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="prodruler_bdModel.Request" Width="1.5" PointX="8.375" PointY="14.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="prodruler_bdModel.RequestRuler" Width="1.5" PointX="8.625" PointY="11.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="prodruler_bdModel.Role" Width="1.5" PointX="14.625" PointY="18.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="prodruler_bdModel.Ruler" Width="1.5" PointX="10.875" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="prodruler_bdModel.RulerProduction" Width="1.5" PointX="8.25" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="prodruler_bdModel.RulerType" Width="1.5" PointX="13.5" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="prodruler_bdModel.RulerTypeProdStage" Width="1.5" PointX="9.125" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="prodruler_bdModel.RulerVariant" Width="1.5" PointX="11.125" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="prodruler_bdModel.sysdiagrams" Width="1.5" PointX="14" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="prodruler_bdModel.User" Width="1.5" PointX="12.375" PointY="17.5" IsExpanded="true" />
+        <AssociationConnector Association="prodruler_bdModel.FK_AccessTable_Access" ManuallyRouted="false" />
+        <AssociationConnector Association="prodruler_bdModel.FK_AccessTable_Roles" ManuallyRouted="false" />
+        <AssociationConnector Association="prodruler_bdModel.FK_ClientChangeInfo_Client" ManuallyRouted="false" />
+        <AssociationConnector Association="prodruler_bdModel.FK_Request_Client" ManuallyRouted="false" />
+        <AssociationConnector Association="prodruler_bdModel.FK_Request_Employee" ManuallyRouted="false" />
+        <AssociationConnector Association="prodruler_bdModel.FK_RulerProduction_Employee" ManuallyRouted="false" />
+        <AssociationConnector Association="prodruler_bdModel.FK_User_Employee" ManuallyRouted="false" />
+        <AssociationConnector Association="prodruler_bdModel.FK_RulerVariant_Material" ManuallyRouted="false" >
+        </AssociationConnector>
+        <AssociationConnector Association="prodruler_bdModel.FK_RulerProduction_ProductionStage" ManuallyRouted="false" />
+        <AssociationConnector Association="prodruler_bdModel.FK_RulerTypeProdStage_ProductionStage" ManuallyRouted="false" />
+        <AssociationConnector Association="prodruler_bdModel.FK_RequestRuler_Request" ManuallyRouted="false" />
+        <AssociationConnector Association="prodruler_bdModel.FK_Users_Roles" ManuallyRouted="false" />
+        <AssociationConnector Association="prodruler_bdModel.FK_RulerProduction_Ruler" ManuallyRouted="false" />
+        <AssociationConnector Association="prodruler_bdModel.FK_RulerType_RulerVariant" ManuallyRouted="false" />
+        <AssociationConnector Association="prodruler_bdModel.FK_RulerTypeProdStage_RulerVariant" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="prodruler_bdModel.RulerTolerance" Width="1.5" PointX="13.625" PointY="8.25" />
+        <AssociationConnector Association="prodruler_bdModel.FK_RulerTolerance_RulerType" />
+        <EntityTypeShape EntityType="prodruler_bdModel.Plate" Width="1.5" PointX="2.625" PointY="7" />
+        <EntityTypeShape EntityType="prodruler_bdModel.PlateTolerance" Width="1.5" PointX="4.625" PointY="5.5" />
+        <EntityTypeShape EntityType="prodruler_bdModel.PlateType" Width="1.5" PointX="2.75" PointY="4" />
+        <EntityTypeShape EntityType="prodruler_bdModel.PlateTypeProdStage" Width="1.5" PointX="2.625" PointY="10" />
+        <EntityTypeShape EntityType="prodruler_bdModel.PlateVariant" Width="1.5" PointX="0.75" PointY="4.125" />
+        <AssociationConnector Association="prodruler_bdModel.FK_PlateVariant_Material" />
+        <AssociationConnector Association="prodruler_bdModel.FK_PlateTolerance_PlateType" />
+        <AssociationConnector Association="prodruler_bdModel.FK_PlateType_PlateVariant" />
+        <AssociationConnector Association="prodruler_bdModel.FK_PlateTypeProdStage_PlateVariant" />
+        <AssociationConnector Association="prodruler_bdModel.FK_PlateTypeProdStage_ProductionStage" />
+        <EntityTypeShape EntityType="prodruler_bdModel.ClassTolerance" Width="1.5" PointX="9" PointY="2.625" />
+        <AssociationConnector Association="prodruler_bdModel.FK_PlateTolerance_ClassTolerance" />
+        <AssociationConnector Association="prodruler_bdModel.FK_RulerTolerance_ClassTolerance" />
+        <EntityTypeShape EntityType="prodruler_bdModel.PlateProduction" Width="1.5" PointX="4.5" PointY="8.625" />
+        <EntityTypeShape EntityType="prodruler_bdModel.RequestPlate" Width="1.5" PointX="6.5" PointY="11.375" />
+        <AssociationConnector Association="prodruler_bdModel.FK_PlateProduction_Employee" />
+        <AssociationConnector Association="prodruler_bdModel.FK_Plate_PlateTolerance" />
+        <AssociationConnector Association="prodruler_bdModel.FK_PlateProduction_Plate" />
+        <AssociationConnector Association="prodruler_bdModel.FK_RequestPlate_Plate" />
+        <AssociationConnector Association="prodruler_bdModel.FK_PlateProduction_PlateTypeProdStage" />
+        <AssociationConnector Association="prodruler_bdModel.FK_RequestPlate_Request" />
+        <AssociationConnector Association="prodruler_bdModel.FK_RequestRuler_Ruler" />
+        <AssociationConnector Association="prodruler_bdModel.FK_Ruler_RulerTolerance" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
