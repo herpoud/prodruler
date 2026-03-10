@@ -1,0 +1,83 @@
+﻿<Window x:Class="prodruler.windows.catalog.plate.WindowPlateTypeAdd"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:prodruler.windows.catalog.plate"
+        mc:Ignorable="d"
+        KeyDown="Window_KeyDown"
+        Title="ИНКОН: " Height="700" Width="800" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="1.3*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+        <Grid Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="150"/>
+            </Grid.ColumnDefinitions>
+            <Button Style="{StaticResource ButtonSearchPanel}" Content="Назад" x:Name="BT_Close" Click="BT_Close_Click"/>
+            <Button Style="{StaticResource ButtonStyle}" Background="{StaticResource ColorAccept}" x:Name="BT_Save" Click="BT_Save_Click"  Grid.Column="2" Content="Сохранить"/>
+
+        </Grid>
+
+        <Grid Grid.RowSpan="2" Grid.Row="1" Margin="0 20 0 20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="2*"/>
+                <RowDefinition Height="2*"/>
+                <RowDefinition Height="2*"/>
+                <RowDefinition Height="2*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="3*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Длина (мм):" Style="{StaticResource StandardText}" FontSize="20" Margin="0 0 10 0" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Ширина (мм):" Style="{StaticResource StandardText}" FontSize="20" Margin="0 0 10 0" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Высота (мм):" Style="{StaticResource StandardText}" FontSize="20" Margin="0 0 10 0" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Масса (кг):" Style="{StaticResource StandardText}" FontSize="20" Margin="0 0 10 0" HorizontalAlignment="Right"/>
+            <TextBox x:Name="TB_Length" Grid.Row="0" Grid.Column="1" Style="{StaticResource InputBox}" FontSize="20"/>
+            <TextBox x:Name="TB_Width" Grid.Row="1" Grid.Column="1" Style="{StaticResource InputBox}" FontSize="20"/>
+            <TextBox x:Name="TB_Height" Grid.Row="2" Grid.Column="1" Style="{StaticResource InputBox}" FontSize="20"/>
+            <TextBox x:Name="TB_Weight" Grid.Row="3" Grid.Column="1" Style="{StaticResource InputBox}" FontSize="20"/>
+        </Grid>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="1" Grid.Row="2" Margin="0 0 5 0">
+            <Button x:Name="BT_AddTolerance" Width="55" Click="BT_AddTolerance_Click" Height="50" Style="{StaticResource ButtonSmall}" Background="{StaticResource ColorAccept}" Foreground="White">
+                <Image Grid.Column="0" Width="20" Margin="0" Source="../../../img/icons/plus.png"/>
+            </Button>
+            <Button x:Name="BT_EditTolerance" Width="55" Click="BT_EditTolerance_Click" Height="50" Style="{StaticResource ButtonSmall}" Background="{StaticResource ColorWarning}" Foreground="White">
+                <Image Grid.Column="0" Width="20" Margin="0" Source="../../../img/icons/edit.png"/>
+            </Button>
+            <Button x:Name="BT_DeleteTolerance" Width="55" Click="BT_DeleteTolerance_Click" Height="50" Style="{StaticResource ButtonSmall}" Background="{StaticResource ColorError}" Foreground="White">
+                <Image Grid.Column="0" Width="20" Margin="0" Source="../../../img/icons/recycle-bin.png"/>
+            </Button>
+        </StackPanel>
+
+        <Grid Grid.Row="3" Grid.ColumnSpan="2" ShowGridLines="False" Background="{StaticResource ColorLightBlue}" Margin="10 0 10 10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="8*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Style="{StaticResource HeaderText}" Grid.Row="0" FontSize="16" FontWeight="Medium" Text="Таблица допусков (в мкм.)"/>
+            <DataGrid Style="{StaticResource DataGridStyle}" Grid.Row="1" x:Name="DG_Tolerances" AutoGenerateColumns="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Класс" Width=".8*" Binding="{Binding ClassTolerance.Class}"/>
+                    <DataGridTextColumn Header="Плоскость" Binding="{Binding Plane}" Width=".9*"/>
+                    <DataGridTextColumn Header="Цена (за шт.)" Binding="{Binding Cost}" Width=".8*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+    </Grid>
+</Window>
+

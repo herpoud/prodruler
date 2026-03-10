@@ -1,0 +1,67 @@
+﻿<Window x:Class="prodruler.windows.filters.WindowFilterRulerType"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:prodruler.windows.filters"
+        mc:Ignorable="d"
+        Title="ИНКОН: Фильтрация" Height="470" Width="400" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <StackPanel Margin="15">
+            <Grid Margin="0 0 0 10">
+                <Button IsCancel="True" HorizontalAlignment="Left" Style="{StaticResource ButtonNewStyle}" Content="Назад" Width="100" Background="{StaticResource ColorGray}" Foreground="Gray"/>
+                <Button x:Name="BT_Clear" Click="BT_Clear_Click" HorizontalAlignment="Right" Style="{StaticResource ButtonNewStyle}" Content="Отменить" Width="100" Background="{StaticResource ColorWarning}" Foreground="White"/>
+            </Grid>
+            <TextBlock Margin="0 0 0 10" Text="Фильтры" Style="{StaticResource HeaderText}"/>
+
+            <TextBlock Margin="0 0 0 10" Text="Материал:" Style="{StaticResource StandardText}"/>
+            <ComboBox Margin="0 0 0 10" x:Name="CB_Material" Style="{StaticResource StandardComboBox}" DisplayMemberPath="Title" 
+                      BorderBrush="{StaticResource ColorBlueSky}"/>
+
+            <TextBlock Margin="0 0 0 10" Text="Длина (в мм):" Style="{StaticResource StandardText}"/>
+            <Grid Margin="0 0 0 10"  Width="250" HorizontalAlignment="Left">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="от" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/>
+                <TextBox x:Name="TB_LengthMin" Grid.Column="1" Style="{StaticResource InputBox}" Padding="0" />
+                <TextBlock Text="до" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/>
+                <TextBox x:Name="TB_LengthMax" Grid.Column="3" Style="{StaticResource InputBox}" Padding="0" />
+            </Grid>
+
+            <TextBlock Margin="0 0 0 5" Text="Максимальная масса:" Style="{StaticResource StandardText}"/>
+            <Slider x:Name="WeightSlider" Minimum="0" Maximum="20" 
+                    TickFrequency="0.5" IsSnapToTickEnabled="True"
+                    Foreground="{StaticResource ColorBlueSky}"/>
+            <TextBlock Text="{Binding ElementName=WeightSlider, Path=Value, StringFormat={}{0:F1} кг}" 
+                       HorizontalAlignment="Right" FontSize="14"/>
+
+            <TextBlock Text="Диапазон цен:" Margin="0 0 0 10" Style="{StaticResource StandardText}"/>
+            <Grid Width="250" HorizontalAlignment="Left">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="от" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/>
+                <TextBox x:Name="TB_Min" Grid.Column="1" Style="{StaticResource InputBox}" Padding="0" />
+                <TextBlock Text="до" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/>
+                <TextBox x:Name="TB_Max" Grid.Column="3" Style="{StaticResource InputBox}" Padding="0" />
+            </Grid>
+
+            <Button x:Name="BT_Claim" Click="BT_Claim_Click" Content="Применить" Margin="0,25,0,0" Height="35" 
+                    Background="{StaticResource ColorBlue}" Foreground="White" 
+                    BorderThickness="0" FontWeight="Bold">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="10"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>
